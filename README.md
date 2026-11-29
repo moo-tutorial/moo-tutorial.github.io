@@ -9,7 +9,7 @@ The tutorial covers foundations and gradient-based methods, efficiency and scala
 
 ## Contents
 
-- [Chapter 0: Overview](https://moo-tutorial.github.io/)
+- [Overview](https://moo-tutorial.github.io/)
 - [Chapter 1: Foundations and Methods of Multi-Objective Optimization](https://moo-tutorial.github.io/foundations.html)
 - [Chapter 2: MOO Efficiency and Scalability](https://moo-tutorial.github.io/efficiency.html)
 - [Chapter 3: Distributed Multi-Objective Optimization](https://moo-tutorial.github.io/distributed.html)

@@ -22,7 +22,7 @@ At the user's request, local Reference/References headings and blocks are remove
 
 `references/AUDIT.md` documents the bibliographic check and its limitations. This is an existence/metadata check, not a scientific claim-by-claim or proof audit. `references/site-validation.json` records the source checksums and interface/link checks. Earlier browser checks are retained as historical validation; the latest citation-display check is `references/narrative-citation-validation.json`; the section/navigation check is `references/numbered-ui-validation.json`.
 
-The primary navigation uses Chapter 0–5, followed by the standalone, unnumbered **References** section immediately after Chapter 5: Applications. The site name is **Multi-Objective Optimization for Modern Machine Learning: Foundations, Recent Advances, and Emerging Applications**. Outline, Foundation notes, View source, and HackMD footer controls are removed from the interface. Auxiliary source pages remain available for existing internal links but are not promoted in navigation or search. References use a compact numbered list with one original-paper link per entry. The default HackMD team welcome note is service boilerplate and is not part of the tutorial.
+The primary navigation starts with the unnumbered **Overview**, then Chapter 1–5, followed by the standalone, unnumbered **References** section immediately after Chapter 5: Applications. The site name is **Multi-Objective Optimization for Modern Machine Learning: Foundations, Recent Advances, and Emerging Applications**. Outline, Foundation notes, View source, and HackMD footer controls are removed from the interface. Auxiliary source pages remain available for existing internal links but are not promoted in navigation or search. References use a compact numbered list with one original-paper link per entry. The default HackMD team welcome note is service boilerplate and is not part of the tutorial.
 
 ## Sharing
 
@@ -54,6 +54,6 @@ The workflow in `.github/workflows/pages.yml` verifies the source checksums, bui
 
 ## Reading and rendering
 
-Chapter titles consistently use Chapter 0–5. Complete inline contents are expanded by default and can be collapsed with a keyboard-accessible native control. Bare LaTeX equation environments are preserved before Markdown parsing. Long formulas and tables scroll inside their own containers on small screens; overflowing formulas are keyboard-focusable.
+Overview is unnumbered; the remaining chapter titles use Chapter 1–5. Complete inline contents are expanded by default and can be collapsed with a keyboard-accessible native control. Bare LaTeX equation environments are preserved before Markdown parsing. Long formulas and tables scroll inside their own containers on small screens; overflowing formulas are keyboard-focusable.
 
 `references/reading-validation.json` and `references/reading-browser-validation.json` record the latest checks: all 2,842 math expressions compiled without errors, all original source checksums matched, complete contents and citation targets were preserved, and the tested mobile/desktop pages had no horizontal page overflow.

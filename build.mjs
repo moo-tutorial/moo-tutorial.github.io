@@ -112,7 +112,8 @@ for (const n of notes) {
     if (count) id += `-${count+1}`;
     if(t.tag==='h1'&&n.group==='chapters'){
       n.section=notes.filter(p=>p.group==='chapters').findIndex(p=>p.slug===n.slug);
-      next.content=`Chapter ${n.section}: `+next.content.replace(/^(?:(?:Chapter|Section)\s+\d+[:.]?\s*|\d+[.:]\s*)/i,'');
+      const prefix=n.slug==='overview'?'':`Chapter ${n.section}: `;
+      next.content=prefix+next.content.replace(/^(?:(?:Chapter|Section)\s+\d+[:.]?\s*|\d+[.:]\s*)/i,'');
       next.children=md.parseInline(next.content,{})[0].children;
       text=textOf(next);
     }
@@ -204,8 +205,10 @@ for (const n of notes) {
   for (const section of sections) {
     if(!section.trim()) continue;
     const heading=section.match(/^#{1,3}\s+(.+)/)?.[1];
-    const matched=n.headings.find(h=>h.text===textOf(md.parseInline(heading||'',{})[0]));
-    search.push({title:matched?.text||n.heading,chapter:n.heading,url:linkFor(n)+(matched?'#'+matched.id:''),text:section.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/[#*`\[\]]/g,'').replace(/\s+/g,' ').trim()});
+    const headingText=textOf(md.parseInline(heading||'',{})[0]);
+    const matched=n.headings.find(h=>h.text===(n.slug==='overview'?headingText.replace(/^Chapter 0: /,''):headingText));
+    const text=section.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/[#*`\[\]]/g,'').replace(/\s+/g,' ').trim();
+    search.push({title:matched?.text||n.heading,chapter:n.heading,url:linkFor(n)+(matched?'#'+matched.id:''),text:n.slug==='overview'?text.replace(/^Chapter 0: Overview\b/,'Overview'):text});
   }
 }
 const referencePage={slug:'references',heading:'References',group:'references',url:'https://hackmd.io/team/moosurvey?nav=overview',headings:[],toc:[],customHTML:references.bibliography(notes,linkFor)};
