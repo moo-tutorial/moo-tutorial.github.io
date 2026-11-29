@@ -12,6 +12,7 @@ import {loadReferences} from './references.mjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
 const siteTitle = 'Multi-Objective Optimization for Modern Machine Learning: Foundations, Recent Advances, and Emerging Applications';
+const officialTutorialURL = 'https://neurips.cc/virtual/2026/loc/sydney/137734';
 const versionedAsset = Object.fromEntries(await Promise.all(['theme.css','app.js','math-config.js'].map(async file => [file, `${file}?v=${crypto.createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex').slice(0,12)}`])));
 const authors = JSON.parse(await fs.readFile(path.join(root,'authors.json'),'utf8'));
 const byLastName = (a,b) => a.split(' ').at(-1).localeCompare(b.split(' ').at(-1),'en') || a.localeCompare(b,'en');
@@ -101,6 +102,7 @@ for (const n of notes) {
   n.raw = raw.toString('utf8');
   n.body = references.transformBody(n.raw,n.slug).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
   n.body = n.body.replace(/^(#{1,6}\s+.*?)[ \t]*\(Kevin\)/gm,'$1');
+  if (n.slug === 'overview') n.body = n.body.replace('NeurIPS 2026 tutorial (<span style="color:red">link to be inserted</span>)', `[NeurIPS 2026 tutorial](${officialTutorialURL})`);
   n.tokens = md.parse(n.body, {});
   const used = new Map(); n.headings = [];
   n.tokens.forEach((t,i) => {
