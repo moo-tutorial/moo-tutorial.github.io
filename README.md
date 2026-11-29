@@ -19,6 +19,6 @@ The tutorial covers foundations and gradient-based methods, efficiency and scala
 
 ## Tutorial website authors
 
-[Liuyuan Jiang](https://liuyuan999.github.io/)<sup>*</sup>, [Zhen Qin](https://zhenqinzoe.github.io/)<sup>*</sup>, [Peiyao Xiao](https://xiaopeiyao.github.io/)<sup>*</sup>, [Zhiyao Zhang](https://zhiyao-osu.github.io/)<sup>*</sup>, [Lisha Chen](https://lisha-chen.github.io/www/index.html), [Tianyi Chen](https://chen.tech.cornell.edu/index.html), [Chaosheng Dong](https://chaoshengdong.github.io/), [Kaiyi Ji](https://jikaiyi.github.io/), [Jia Liu](https://kevinliu-osu.github.io/).
+[Liuyuan Jiang](https://liuyuan999.github.io/)<sup>&ast;</sup>, [Zhen Qin](https://zhenqinzoe.github.io/)<sup>&ast;</sup>, [Peiyao Xiao](https://xiaopeiyao.github.io/)<sup>&ast;</sup>, [Zhiyao Zhang](https://zhiyao-osu.github.io/)<sup>&ast;</sup>, [Lisha Chen](https://lisha-chen.github.io/www/index.html), [Tianyi Chen](https://chen.tech.cornell.edu/index.html), [Chaosheng Dong](https://chaoshengdong.github.io/), [Kaiyi Ji](https://jikaiyi.github.io/), [Jia Liu](https://kevinliu-osu.github.io/).
 
-<sup>*</sup> Equal contribution.
+<sup>&ast;</sup> Equal contribution.
