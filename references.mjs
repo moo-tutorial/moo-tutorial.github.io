@@ -90,9 +90,7 @@ export async function loadReferences(root, esc) {
       lines[section.start] = `\n<div hidden><span id="${headingID}" data-reference-target="references.html"></span>${aliases}</div>\n`;
       for (let line = section.start + 1; line < section.end; line++) lines[line] = '';
     }
-    let body=lines.join('\n');
-    if(page==='applications')body=body.replace('(**OUR PREPRINT**)','(**OUR PREPRINT** <a class="citation-todo" href="references.html#clear-todo" title="Add the CLEAR preprint reference and source link">TODO</a>)');
-    return body;
+    return lines.join('\n');
   }
 
   function lookupLink(href, page) {
@@ -271,7 +269,7 @@ export async function loadReferences(root, esc) {
   }
 
   function bibliography() {
-    return `<h1 id="references">References</h1><ol class="reference-list">${sorted.map(r=>`<li class="reference-entry" id="${r.key}" value="${numbers.get(r.key)}" tabindex="-1">${esc(r.authors.join(', '))} (${esc(r.year)}). <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>.${r.venue?` <em>${esc(r.venue)}</em>.`:''}</li>`).join('')}</ol><p class="reference-pending" id="clear-todo" tabindex="-1">CLEAR — <span class="citation-todo">TODO: add preprint reference and link.</span></p>`;
+    return `<h1 id="references">References</h1><ol class="reference-list">${sorted.map(r=>`<li class="reference-entry" id="${r.key}" value="${numbers.get(r.key)}" tabindex="-1">${esc(r.authors.join(', '))} (${esc(r.year)}). <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>.${r.venue?` <em>${esc(r.venue)}</em>.`:''}</li>`).join('')}</ol>`;
   }
   return {transformBody,linkCitations,bibliography,records,citationReport,extracted};
 }

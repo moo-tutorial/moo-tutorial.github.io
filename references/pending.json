@@ -1,7 +1,7 @@
 {
   "CLEAR": {
-    "status": "TODO",
-    "reason": "Source says OUR PREPRINT without author/year/URL. User requested a red TODO.",
+    "status": "unverified",
+    "reason": "Source says OUR PREPRINT without author/year/URL. Public placeholder removed at the user's request; bibliographic details remain unverified.",
     "source": "content/DtLg7bhbStOcPZR_QhVyxQ.md",
     "line": 344
   }
