@@ -5289,6 +5289,33 @@
           "context": "For a differentiable policy with positive action probabilities, the [policy-gradient theorem (Sutton et al., 1999)](https://papers.nips.cc/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html) gives"
         }
       ]
+    },
+    {
+      "key": "r187",
+      "existence": "confirmed",
+      "title": "CLEAR: Multi-Objective LLM Unlearning with Provable Performance Guarantees",
+      "authors": [
+        "Yisheng Zhong",
+        "Zhiyao Zhang",
+        "Sijia Liu",
+        "Zhuangdi Zhu",
+        "Jia Liu"
+      ],
+      "year": 2026,
+      "venue": "",
+      "url": "https://openreview.net/forum?id=MYdnxLLW7E",
+      "alternateUrls": [
+        "https://openreview.net/pdf?id=MYdnxLLW7E"
+      ],
+      "evidence": [
+        {
+          "url": "https://openreview.net/pdf?id=MYdnxLLW7E",
+          "title": "CLEAR: Multi-Objective LLM Unlearning with Provable Performance Guarantees",
+          "note": "OpenReview PDF confirms title and ordered authors."
+        }
+      ],
+      "corrections": [],
+      "note": ""
     }
   ],
   "citationAliases": {
