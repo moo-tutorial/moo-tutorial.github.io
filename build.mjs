@@ -12,7 +12,19 @@ import {loadReferences} from './references.mjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
 const siteTitle = 'Multi-Objective Optimization for Modern Machine Learning: Foundations, Recent Advances, and Emerging Applications';
+const siteURL = 'https://moo-tutorial.github.io/';
+// Public verification token for the site's Google Search Console owner.
+const googleSiteVerification = 'pQUtyH0q3qsaBV8Y0B-YxjDNDZKHf21bfunuQgzgI5U';
 const officialTutorialURL = 'https://neurips.cc/virtual/2026/loc/sydney/137734';
+const pageDescriptions = {
+  overview: 'NeurIPS 2026 tutorial on multi-objective optimization for modern machine learning: foundations, scalable and distributed methods, bilevel optimization, and applications.',
+  foundations: 'Foundations of multi-objective optimization: Pareto optimality, stationarity, scalarization, multi-gradient methods, preferences, benchmarks, and tools.',
+  efficiency: 'Efficiency and scalability in multi-objective optimization, including shared representations, objective sampling, periodic updates, and scalarization methods.',
+  distributed: 'Distributed multi-objective optimization: federated multi-objective learning, decentralized optimization methods, and open research directions.',
+  bilevel: 'Multi-objective bilevel optimization with multiple objectives at the upper level, lower level, or both levels.',
+  applications: 'Multi-objective optimization applications in recommendation, multilingual speech, networking, LLM unlearning, and reinforcement learning.',
+  references: 'References for the NeurIPS 2026 tutorial on multi-objective optimization for modern machine learning, with links to original papers and publications.'
+};
 const versionedAsset = Object.fromEntries(await Promise.all(['theme.css','app.js','math-config.js'].map(async file => [file, `${file}?v=${crypto.createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex').slice(0,12)}`])));
 const authors = JSON.parse(await fs.readFile(path.join(root,'authors.json'),'utf8'));
 const byLastName = (a,b) => a.split(' ').at(-1).localeCompare(b.split(' ').at(-1),'en') || a.localeCompare(b,'en');
@@ -93,6 +105,7 @@ md.renderer.rules.image = (t,i,o,e,s) => {
 const textOf = token => (token.children || []).map(t => t.type === 'image' ? t.content : t.content || '').join('');
 const slugify = text => text.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g,'-');
 const linkFor = n => n.slug === 'overview' ? 'index.html' : `${n.slug}.html`;
+const canonicalFor = n => new URL(n.slug === 'overview' ? '' : linkFor(n), siteURL).href;
 const report = {sourceFiles: [], missingImages: [], pages: []};
 
 for (const n of notes) {
@@ -164,6 +177,7 @@ function fullTOC(headings) {
   return `<details class="inline-toc" open><summary><span>Chapter contents</span><span class="toc-collapse">Collapse</span><span class="toc-expand">Expand</span></summary><nav aria-label="Chapter contents">${list(tree.children)}</nav></details>`;
 }
 function render(n) {
+  const description = pageDescriptions[n.slug] || `Supplementary tutorial notes on ${n.heading}, part of Multi-Objective Optimization for Modern Machine Learning.`;
   const toc = fullTOC(n.headings);
   let html = n.customHTML || md.renderer.render(n.tokens,md.options,{}).replace(/<p>\[TOC\]<\/p>/g,toc);
   const main = [...notes.filter(n=>n.group==='chapters'),{slug:'references',heading:'References'}]; const idx=main.findIndex(p=>p.slug===n.slug);
@@ -177,7 +191,7 @@ function render(n) {
   };
   const authorBlock=n.slug==='overview'?`<header class="tutorial-masthead"><h1 class="tutorial-title">${esc(siteTitle)}</h1></header><div class="tutorial-authors" role="group" aria-label="Tutorial authors"><p class="authors-label">Tutorial authors</p><ul class="author-list">${authors.students.map(name=>authorCard(name,true)).join('')}</ul><ul class="author-list">${[...authors.otherAuthors,authors.lastAuthor].map(name=>authorCard(name)).join('')}</ul><p class="authors-note"><sup>*</sup> ${esc(authors.equalContributionNote)}</p></div>`:'';
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(n.heading)} | ${esc(siteTitle)}</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${versionedAsset['theme.css']}"><script src="${versionedAsset['math-config.js']}"></script><script defer src="vendor/mathjax/tex-chtml-full.js"></script><script defer src="vendor/mermaid.min.js"></script><script defer src="search-index.js"></script><script defer src="${versionedAsset['app.js']}"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(n.heading)} | ${esc(siteTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonicalFor(n))}">${n.slug==='overview'?`<meta name="google-site-verification" content="${esc(googleSiteVerification)}">`:''}<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${versionedAsset['theme.css']}"><script src="${versionedAsset['math-config.js']}"></script><script defer src="vendor/mathjax/tex-chtml-full.js"></script><script defer src="vendor/mermaid.min.js"></script><script defer src="search-index.js"></script><script defer src="${versionedAsset['app.js']}"></script></head>
 <body data-page="${esc(n.slug)}"><a class="skip-link" href="#main">Skip to content</a><header class="mobile-header"><button id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span></span><span></span><span></span></button><a href="index.html">${esc(siteTitle)}</a></header><div class="mobile-backdrop" hidden></div><aside id="sidebar" class="sidebar">${navigation(n)}</aside><div class="reading-progress" aria-hidden="true"></div><main id="main" class="main"><div class="page-top"><div class="breadcrumb"><a href="index.html">${esc(siteTitle)}</a><span>/</span><span>${n.slug==='overview'?'Overview':n.slug==='references'?'References':n.group==='chapters'?`Chapter ${idx}`:n.heading}</span></div><div class="page-tools"><a class="source-link" href="references.html">References</a></div></div>${authorBlock}<article class="article">${html}</article>${pages}<footer class="page-footer"><a href="references.html">References</a><a href="#main">Back to top</a></footer></main><aside class="page-toc" aria-label="On this page"><div class="nav-label">ON THIS PAGE</div><nav>${n.toc.map(h=>`<a class="toc-level-${h.level}" href="#${h.id}">${h.html}</a>`).join('')}</nav></aside><div id="image-viewer" role="dialog" aria-modal="true" aria-label="Figure viewer" hidden><button aria-label="Close figure">×</button><img alt=""></div></body></html>`;
 }
 await fs.mkdir(out,{recursive:true});
@@ -214,6 +228,10 @@ for (const n of notes) {
 const referencePage={slug:'references',heading:'References',group:'references',url:'https://hackmd.io/team/moosurvey?nav=overview',headings:[],toc:[],customHTML:references.bibliography(notes,linkFor)};
 await fs.writeFile(path.join(out,'references.html'),render(referencePage));
 report.pages.push({file:'references.html',title:'References',headings:1});
+const sitemapPages = [...notes.filter(n=>n.group==='chapters'), referencePage];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages.map(n=>`  <url><loc>${esc(canonicalFor(n))}</loc></url>`).join('\n')}\n</urlset>\n`;
+await fs.writeFile(path.join(out,'sitemap.xml'),sitemap);
+await fs.writeFile(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${siteURL}sitemap.xml\n`);
 report.references={unique:references.records.length,sourceEntries:references.extracted.entries.length,linkedCitations:references.citationReport.linked.length};
 await fs.writeFile(path.join(root,'references/link-validation.json'),JSON.stringify(references.citationReport,null,2)+'\n');
 for(const r of references.records)search.push({title:r.title,chapter:'References',url:'references.html#'+r.key,text:r.authors.join(', ')+' ('+r.year+'). '+r.title});

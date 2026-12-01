@@ -57,3 +57,11 @@ The workflow in `.github/workflows/pages.yml` verifies the source checksums, bui
 Overview is unnumbered; the remaining chapter titles use Chapter 1–5. Complete inline contents are expanded by default and can be collapsed with a keyboard-accessible native control. Bare LaTeX equation environments are preserved before Markdown parsing. Long formulas and tables scroll inside their own containers on small screens; overflowing formulas are keyboard-focusable.
 
 `references/reading-validation.json` and `references/reading-browser-validation.json` record the latest checks: all 2,842 math expressions compiled without errors, all original source checksums matched, complete contents and citation targets were preserved, and the tested mobile/desktop pages had no horizontal page overflow.
+
+## Search indexing
+
+The build generates a root `sitemap.xml` for Overview, Chapters 1–5, and References, plus a `robots.txt` that allows crawling and points to the sitemap. Every page has a description and an absolute canonical URL. Overview uses `https://moo-tutorial.github.io/` as its canonical URL, including when visitors open `index.html` or a cache-busting query. Existing supplementary pages remain accessible, but are not listed in the primary sitemap.
+
+Google Search Console should use the URL-prefix property `https://moo-tutorial.github.io/`. The homepage includes the public HTML verification tag provided by Search Console. Keep the verification token after verification succeeds; removing it can revoke ownership. Submit `https://moo-tutorial.github.io/sitemap.xml` in the Sitemaps panel, then inspect the homepage URL and request indexing. Sitemap submission and indexing requests do not guarantee inclusion or ranking.
+
+Official guidance: [Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [ownership verification](https://support.google.com/webmasters/answer/9008080), and [requesting indexing](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
