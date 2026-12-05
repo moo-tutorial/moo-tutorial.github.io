@@ -14,7 +14,7 @@
 .inline-toc ul ul{margin:.3rem 0 .3rem 1.15rem;padding-left:.85rem;border-left:1px solid var(--line)}.inline-toc li{margin:.45rem 0}.inline-toc>ul>li>a{font-weight:600}.page-tools{display:flex;gap:20px;justify-content:flex-end}.reference-summary{margin:1rem 0 2rem}.article .reference-list{list-style:decimal;padding-left:2.5rem;margin:1.5rem 0}.article .reference-list li{padding:0 0 0 .2rem;margin:.8rem 0;line-height:1.65;font-size:1rem;scroll-margin-top:65px}.reference-list li:target{background:var(--pale)}.reference-entry em{font-style:italic}.citation-todo{color:#bd2525!important;font-weight:700;font-size:.95em}body[data-page=references] .main{max-width:1160px}body[data-page=references] .page-toc{display:none}@media(max-width:760px){.inline-toc{padding:13px}.inline-toc ul ul{margin-left:.5rem;padding-left:.65rem}}
 
 .citation{white-space:nowrap}
-.tutorial-masthead{margin:0 0 32px;padding:32px clamp(18px,3vw,36px);border-radius:14px;background:var(--deep);color:#fff}
+.tutorial-masthead{margin:0 0 32px;padding:32px clamp(18px,3vw,36px);border-radius:14px;background:var(--accent);color:#fff}
 .tutorial-title{margin:0;color:#fff;text-align:center;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
 .tutorial-authors{margin:0 0 34px;padding:0 0 24px;border-bottom:1px solid var(--line);line-height:1.8}
 .tutorial-authors p{margin:0 0 6px}
