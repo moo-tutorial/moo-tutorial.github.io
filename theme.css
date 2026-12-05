@@ -14,8 +14,8 @@
 .inline-toc ul ul{margin:.3rem 0 .3rem 1.15rem;padding-left:.85rem;border-left:1px solid var(--line)}.inline-toc li{margin:.45rem 0}.inline-toc>ul>li>a{font-weight:600}.page-tools{display:flex;gap:20px;justify-content:flex-end}.reference-summary{margin:1rem 0 2rem}.article .reference-list{list-style:decimal;padding-left:2.5rem;margin:1.5rem 0}.article .reference-list li{padding:0 0 0 .2rem;margin:.8rem 0;line-height:1.65;font-size:1rem;scroll-margin-top:65px}.reference-list li:target{background:var(--pale)}.reference-entry em{font-style:italic}.citation-todo{color:#bd2525!important;font-weight:700;font-size:.95em}body[data-page=references] .main{max-width:1160px}body[data-page=references] .page-toc{display:none}@media(max-width:760px){.inline-toc{padding:13px}.inline-toc ul ul{margin-left:.5rem;padding-left:.65rem}}
 
 .citation{white-space:nowrap}
-.tutorial-masthead{margin:0 0 32px;padding:32px clamp(18px,3vw,36px);border-radius:14px;background:var(--accent);color:#fff}
-.tutorial-title{margin:0;color:#fff;text-align:center;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+.tutorial-masthead{margin:0 0 32px}
+.tutorial-title{margin:0;text-align:center;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:750;line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
 .tutorial-authors{margin:0 0 34px;padding:0 0 24px;border-bottom:1px solid var(--line);line-height:1.8}
 .tutorial-authors p{margin:0 0 6px}
 .tutorial-authors .authors-label{color:var(--muted);font-size:.85rem;margin-bottom:9px}
@@ -53,11 +53,7 @@
 @media(max-width:760px){.mobile-header{height:auto;min-height:61px;padding:12px 20px}.mobile-header>a{min-width:0;font-size:.9rem}.sidebar{top:var(--mobile-header-height,61px)}.mobile-backdrop.open{inset:var(--mobile-header-height,61px) 0 0}.reading-progress{top:calc(var(--mobile-header-height,61px) - 2px)}html{scroll-padding-top:calc(var(--mobile-header-height,61px) + 19px)}.article h1,.article h2,.article h3,.article h4{scroll-margin-top:calc(var(--mobile-header-height,61px) + 19px)}}
 @media(max-width:760px){.page-top,.breadcrumb{flex-wrap:wrap}.breadcrumb{gap:6px}.mobile-header>a{line-height:1.25}.article .callout{max-width:100%}.page-tools{margin-left:auto}}
 
-/* Event details sit between the official title and the author portraits. */
-.tutorial-actions{display:flex;justify-content:center;margin-top:24px}
-.tutorial-event-link{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:11px 20px;border-radius:999px;background:var(--amber);color:var(--deep);font-size:1rem;font-weight:600;line-height:1.5;text-align:center;transition:background .15s}
-.tutorial-event-link:hover{background:#f0b95d;color:var(--deep);text-decoration:none}
-.tutorial-event-link:focus-visible{outline-color:var(--lavender-light);outline-offset:5px}
+/* Event details follow References at the end of the sidebar navigation. */
+.tutorial-event-nav{margin-top:17px;padding-top:17px;border-top:1px solid var(--line)}
+.tutorial-event-nav .chapter-row>a{color:var(--accent)}
 .article h2,.article h3,.article h4{color:var(--accent);font-weight:700}
-@media(max-width:760px){.tutorial-masthead{padding:28px 18px}.tutorial-event-link{padding:11px 16px}.tutorial-actions{margin-top:22px}}
-@media print{.tutorial-masthead{background:#fff;color:var(--deep);padding:0}.tutorial-title{color:var(--deep)}.tutorial-event-link{background:none;color:var(--deep);border:1px solid var(--line)}}
