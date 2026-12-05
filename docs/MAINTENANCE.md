@@ -65,3 +65,9 @@ The build generates a root `sitemap.xml` for Overview, Chapters 1–5, and Refer
 Google Search Console should use the URL-prefix property `https://moo-tutorial.github.io/`. The homepage includes the public HTML verification tag provided by Search Console. Keep the verification token after verification succeeds; removing it can revoke ownership. Submit `https://moo-tutorial.github.io/sitemap.xml` in the Sitemaps panel, then inspect the homepage URL and request indexing. Sitemap submission and indexing requests do not guarantee inclusion or ranking.
 
 Official guidance: [Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [ownership verification](https://support.google.com/webmasters/answer/9008080), and [requesting indexing](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+## Event website and shared styling
+
+The Overview masthead links to https://moo-tutorial-neurips2026.github.io/ with “NeurIPS 2026 · Schedule & Slides”, between the full tutorial title and the author portraits. The tutorial uses the event site's deep purple (`#24143A`), purple (`#6A458E`), lavender tint (`#F4F0F9`), amber (`#E3A23B`), and Fira Sans typography. The reading area remains white, and square author crops, chapter navigation, source content, references, and search metadata are preserved.
+
+Fira Sans weights 400–800 are served locally from `assets/fonts/fira-sans/`, downloaded from Google Fonts. The accompanying `OFL.txt` contains the SIL Open Font License. Keep the font files and license together when packaging or deploying.
