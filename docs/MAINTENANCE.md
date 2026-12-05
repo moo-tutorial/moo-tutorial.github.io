@@ -68,6 +68,6 @@ Official guidance: [Sitemaps](https://developers.google.com/search/docs/crawling
 
 ## Event website and shared styling
 
-The sidebar navigation ends with “NeurIPS 2026 Tutorial · Schedule & Slides”, linking to https://moo-tutorial-neurips2026.github.io/ after References on every page. The Overview displays the full tutorial title centered and bold on the white page, above the author portraits. The tutorial uses the event site's deep purple (`#24143A`), purple (`#6A458E`), lavender tint (`#F4F0F9`), amber (`#E3A23B`), and Fira Sans typography. The reading area remains white, and square author crops, chapter navigation, source content, references, and search metadata are preserved.
+The sidebar navigation ends with “NeurIPS 2026 Tutorial”, linking to https://moo-tutorial-neurips2026.github.io/ after References on every page. The Overview displays the full tutorial title centered and bold on the white page, above the author portraits. The tutorial uses the event site's deep purple (`#24143A`), purple (`#6A458E`), lavender tint (`#F4F0F9`), amber (`#E3A23B`), and Fira Sans typography. The reading area remains white, and square author crops, chapter navigation, source content, references, and search metadata are preserved.
 
 Fira Sans weights 400–800 are served locally from `assets/fonts/fira-sans/`, downloaded from Google Fonts. The accompanying `OFL.txt` contains the SIL Open Font License. Keep the font files and license together when packaging or deploying.
